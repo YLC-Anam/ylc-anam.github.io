@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1631" />
+  <title>셀프 AP 체크리스트</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 스크롤하면 나타나는 요약 바 (상단 고정) -->
+  <div class="mini" id="mini" aria-hidden="true">
+    <div class="mini-row">
+      <span class="mini-label">최종 AP</span>
+      <strong id="mini-final">0</strong><span class="mini-min">/ <span id="mini-min">0</span></span>
+      <span class="mini-cond" id="mini-cond"></span>
+    </div>
+    <div class="mini-bar"><div class="mini-fill" id="mini-fill"></div></div>
+    <p class="mini-official">ⓘ 참고용 · 공식 기록은 운영진 엑셀 기준</p>
+  </div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <h1>셀프 AP 체크리스트</h1>
+      <span class="cohort" id="cohort"></span>
+    </div>
+    <p class="official">ⓘ 참고용 화면 · 공식 기록은 운영진 엑셀 기준</p>
+  </header>
+
+  <section class="score-card" id="summary" aria-live="polite">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-track" cx="60" cy="60" r="52" />
+        <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+      </svg>
+      <div class="ring-center">
+        <span class="ring-label">최종 AP</span>
+        <strong id="ap-final">0</strong>
+        <span class="ring-min">수료 기준 <span id="ap-min">0</span></span>
+      </div>
+    </div>
+    <p class="formula" id="ap-sub"></p>
+    <p class="formula sub" id="ap-branch"></p>
+
+    <div class="stats">
+      <div class="stat" id="outcount-box">
+        <span class="stat-label">OUTCOUNT</span>
+        <span class="stat-value"><strong id="outcount">0</strong><span id="outcount-limit"></span></span>
+      </div>
+      <div class="stat" id="absences-box">
+        <span class="stat-label">필수 불참</span>
+        <span class="stat-value"><strong id="absences">0</strong><span id="absences-limit"></span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">수료 조건</span>
+        <span class="stat-value"><strong id="cond-met">0</strong>/<span id="cond-total">0</span></span>
+      </div>
+    </div>
+
+    <ul class="warnings" id="warnings"></ul>
+    <h2 class="card-title">수료 조건</h2>
+    <ul class="conds" id="conds"></ul>
+  </section>
+
+  <div class="banner warn" id="sample-banner" hidden>
+    예시 데이터입니다. 실제 기준표가 반영되기 전 시연용 값입니다.
+  </div>
+
+  <div class="banner demo" id="demo-banner" hidden>
+    <span>ⓘ 시연 모드 · 예시 기록이며 저장되지 않습니다</span>
+    <a href="./">내 기록으로 ›</a>
+  </div>
+
+  <main>
+    <section>
+      <div class="sec-head">
+        <h2>필수 행사</h2>
+        <span class="sec-count" id="req-count"></span>
+      </div>
+      <p class="section-hint">대면 참석은 오른쪽 버튼만, 지각·비대면·결석은 출결 칸을 눌러 고르세요.</p>
+      <ul class="list" id="list-required"></ul>
+    </section>
+    <section>
+      <div class="sec-head">
+        <h2>지부 가산 AP · Skill-Up</h2>
+      </div>
+      <p class="section-hint">지부 가산 AP는 합쳐서 최대 <span id="branch-cap">18</span>점까지 인정됩니다.</p>
+      <ul class="list" id="list-optional"></ul>
+    </section>
+    <section>
+      <details class="penalty">
+        <summary>지부 감점 항목<span id="penalty-count"></span></summary>
+        <ul class="list" id="list-penalty"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p class="notice">이 화면은 참고용입니다. 공식 기록은 운영진 엑셀 기준입니다.</p>
+    <p class="privacy">프리라이더 지목 등 운영진 판단으로 결정되는 사항은 반영하지 못할 수 있습니다.<br />기록은 이 기기의 브라우저에만 저장되며, 어디에도 전송되지 않습니다.</p>
+    <div class="footer-actions">
+      <a class="btn primary" id="demo-link" href="?demo">예시 기록으로 체험해 보기</a>
+      <button type="button" class="btn ghost" id="reset">전체 초기화</button>
+    </div>
+  </footer>
+
+  <div class="load-error" id="load-error" hidden>
+    기준 파일(criteria.json)을 불러오지 못했습니다. 웹 서버를 통해 열어 주세요.
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "cohort": "2026-2 · 50기 신입회원",
+  "isSample": false,
+  "source": "48대 인사팀 AP·OUTCOUNT·수료조건(2026-2), 2026-2 안암지부 AP 확정안",
+  "branchEventCap": 18,
+
+  "completion": {
+    "minFinalAP": 46,
+    "maxOutcount": 5,
+    "maxRequiredAbsences": 3,
+    "requiredAnyOf": ["skillup", "mirae-naeil"],
+    "maxExcuses": 3,
+    "maxClassExcuses": 3
+  },
+
+  "demo": {
+    "description": "시연용 예시 기록 (주소 끝에 ?demo). 지난 행사 12개 기록, 선거총회·CO-YLC는 미기록",
+    "state": {
+      "pre-meeting": "in",
+      "looc-1": "in",
+      "yes-1": "in",
+      "looc-2": "online-camera",
+      "yes-2": "leave",
+      "looc-3": "in",
+      "yes-3": "in",
+      "job-fair": "in",
+      "looc-4": "in",
+      "debate": "in",
+      "yes-4": "in",
+      "looc-5": "in"
+    }
+  },
+
+  "attendanceRules": {
+    "looc": [
+      { "id": "in",             "label": "대면 참석",                    "ap": 4, "oc": 0 },
+      { "id": "in-late",        "label": "대면 · 30분 미만 지각",         "ap": 2, "oc": 0.3 },
+      { "id": "in-leave",       "label": "대면 · 30분 이상 지각/조퇴",     "ap": 2, "oc": 0.5 },
+      { "id": "in-leave-late",  "label": "대면 · 지각 + 조퇴",            "ap": 2, "oc": 0.8 },
+      { "id": "online",         "label": "비대면 참석",                   "ap": 2, "oc": 0 },
+      { "id": "online-late",    "label": "비대면 · 30분 미만 지각",       "ap": 2, "oc": 0.3 },
+      { "id": "online-leave",   "label": "비대면 · 30분 이상 지각/조퇴",   "ap": 2, "oc": 0.5 },
+      { "id": "online-camera",  "label": "비대면 · 카메라 기준 미달",      "ap": 2, "oc": 0.7 },
+      { "id": "skip-out",       "label": "출튀",                         "ap": 0, "oc": 1, "absent": true },
+      { "id": "class-excuse",   "label": "결석 · 수업 사유서 인정",        "ap": 2, "oc": 0, "absent": true, "excuse": "class" },
+      { "id": "excuse",         "label": "결석 · 사유서 인정",            "ap": 0, "oc": 0, "absent": true, "excuse": "general" },
+      { "id": "no-show",        "label": "무단 결석 / 소감문 미제출",       "ap": 0, "oc": 1, "absent": true }
+    ],
+    "general": [
+      { "id": "in",             "label": "대면 참석",                    "ap": 4, "oc": 0 },
+      { "id": "in-late",        "label": "대면 · 30분 미만 지각",         "ap": 2, "oc": 0.3 },
+      { "id": "in-leave",       "label": "대면 · 30분 이상 지각/조퇴",     "ap": 2, "oc": 0.5 },
+      { "id": "in-leave-late",  "label": "대면 · 지각 + 조퇴",            "ap": 2, "oc": 0.8 },
+      { "id": "skip-out",       "label": "출튀",                         "ap": 0, "oc": 1, "absent": true },
+      { "id": "excuse",         "label": "결석 · 사유서 인정",            "ap": 0, "oc": 0, "absent": true, "excuse": "general" },
+      { "id": "no-show",        "label": "무단 결석",                    "ap": 0, "oc": 1, "absent": true }
+    ],
+    "yes": [
+      { "id": "in",             "label": "참석",                         "ap": 4, "oc": 0 },
+      { "id": "leave",          "label": "조퇴",                         "ap": 2, "oc": 0.5 },
+      { "id": "excuse",         "label": "결석 · 사유서 인정",            "ap": 0, "oc": 0, "absent": true, "excuse": "general" },
+      { "id": "no-show",        "label": "무단 결석",                    "ap": 0, "oc": 1, "absent": true }
+    ]
+  },
+
+  "activities": [
+    { "id": "pre-meeting", "name": "신입회원 예비모임",        "date": "2026-08-29", "type": "required", "rule": "general" },
+    { "id": "looc-1",      "name": "1차 기발한 강연(L.O.O.C)", "date": "2026-09-10", "type": "required", "rule": "looc" },
+    { "id": "yes-1",       "name": "1차 Y.E.S",              "date": "2026-09-19", "type": "required", "rule": "yes" },
+    { "id": "looc-2",      "name": "2차 기발한 강연(L.O.O.C)", "date": "2026-10-08", "type": "required", "rule": "looc" },
+    { "id": "yes-2",       "name": "2차 Y.E.S",              "date": "2026-10-10", "type": "required", "rule": "yes" },
+    { "id": "looc-3",      "name": "3차 기발한 강연(L.O.O.C)", "date": "2026-10-29", "type": "required", "rule": "looc" },
+    { "id": "yes-3",       "name": "3차 Y.E.S",              "date": "2026-10-31", "type": "required", "rule": "yes" },
+    { "id": "job-fair",    "name": "취업설명회",               "date": "2026-11-07", "type": "required", "rule": "general" },
+    { "id": "looc-4",      "name": "4차 기발한 강연(L.O.O.C)", "date": "2026-11-19", "type": "required", "rule": "looc" },
+    { "id": "debate",      "name": "열린토론회",               "date": "2026-11-21", "type": "required", "rule": "general" },
+    { "id": "yes-4",       "name": "4차 Y.E.S",              "date": "2026-11-28", "type": "required", "rule": "yes" },
+    { "id": "looc-5",      "name": "5차 기발한 강연(L.O.O.C)", "date": "2026-12-03", "type": "required", "rule": "looc" },
+    { "id": "election",    "name": "선거총회",                 "date": "2026-12-19", "type": "required", "rule": "general" },
+    { "id": "co-ylc",      "name": "CO-YLC",                 "date": null,         "type": "required", "rule": "general" },
+
+    { "id": "skillup",        "name": "Skill-Up 프로그램 참여",   "type": "optional", "ap": 2,   "branchEvent": true, "note": "기업분석·모의투자·산업박람회 등" },
+    { "id": "mirae-naeil",    "name": "미래내일 일경험 참여",       "type": "optional", "ap": 0,   "note": "수료 조건용 (AP 없음)" },
+    { "id": "anam-zip",       "name": "안암.zip 소개글 작성",       "type": "optional", "ap": 0.5, "branchEvent": true },
+    { "id": "buddy",          "name": "짝선짝후 활동",              "type": "optional", "ap": 2,   "branchEvent": true },
+    { "id": "lightning",      "name": "번개크루 활동",              "type": "optional", "ap": 2,   "branchEvent": true },
+    { "id": "yes-best",       "name": "Y.E.S 우수 활동자",          "type": "optional", "ap": 1,   "branchEvent": true },
+    { "id": "yes-afterparty", "name": "Y.E.S 뒷풀이 참여",          "type": "optional", "ap": 1.5, "branchEvent": true },
+    { "id": "makemate",       "name": "수도권지부 친목활동(MAKEMATE)", "type": "optional", "ap": 2, "branchEvent": true },
+    { "id": "mt",             "name": "안암지부 MT 참여",           "type": "optional", "ap": 2,   "branchEvent": true },
+    { "id": "epilogue",       "name": "후일담 참여",               "type": "optional", "ap": 1,   "branchEvent": true },
+    { "id": "donghwa",        "name": "동화_학술",                 "type": "optional", "ap": 3,   "branchEvent": true },
+    { "id": "mentoring",      "name": "직무멘토링",                "type": "optional", "ap": 1,   "branchEvent": true },
+
+    { "id": "pen-anam-zip",   "name": "안암.zip 소개글 미작성",                       "type": "penalty", "ap": 1 },
+    { "id": "pen-buddy",      "name": "짝선짝후 무단 불참 / 프리라이더 지목",            "type": "penalty", "ap": 1 },
+    { "id": "pen-lightning",  "name": "번개크루 무단 불참 / 프리라이더 지목",            "type": "penalty", "ap": 1 },
+    { "id": "pen-yes-free",   "name": "Y.E.S 프리라이더 지목",                        "type": "penalty", "ap": 2 },
+    { "id": "pen-skillup",    "name": "Skill-Up 미수행 / 프리라이더 지목",              "type": "penalty", "ap": 1 },
+    { "id": "pen-makemate-1", "name": "MAKEMATE 무단 불참 (1회)",                    "type": "penalty", "ap": 1 },
+    { "id": "pen-makemate-2", "name": "MAKEMATE 무단 불참 (2회째)",                  "type": "penalty", "ap": 1 },
+    { "id": "pen-donghwa",    "name": "동화_학술 무단 불참 / 불성실자 지목",             "type": "penalty", "ap": 2 },
+    { "id": "pen-skillup-quit", "name": "Skill-Up 프로그램 중도 탈퇴",               "type": "penalty", "ap": 2 }
+  ]
+}
